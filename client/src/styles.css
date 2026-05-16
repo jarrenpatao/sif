@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts ──────────────────────────────────────────── */
+/* Loaded in index.html — referenced here for clarity only */
+
+/* ─── Design tokens (CSS custom properties) ─────────────────── */
+:root {
+  --color-bg: #1a1714;
+  --color-surface: #242018;
+  --color-surface-2: #2e2820;
+  --color-text: #f0ebe0;
+  --color-muted: #9a8f7c;
+  --color-border: #3a3328;
+  --color-gold: #c9a84c;
+  --color-gold-soft: #d9bd6b;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  /* Grain overlay via CSS — no extra DOM node required */
+  position: relative;
+}
+
+/* Subtle grain texture over the entire page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+/* ─── Typography helpers ─────────────────────────────────────── */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* ─── Focus ring ─────────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Staggered card reveal ──────────────────────────────────── */
+.card-0 { animation-delay: 0ms; }
+.card-1 { animation-delay: 100ms; }
+.card-2 { animation-delay: 200ms; }
+
+/* ─── Effort pill colours ────────────────────────────────────── */
+.pill-fast   { background-color: #1c3628; color: #6bbf85; border: 1px solid #2d5c42; }
+.pill-medium { background-color: #2e2108; color: #d9a820; border: 1px solid #5a4010; }
+.pill-slow   { background-color: #2d1610; color: #c07060; border: 1px solid #5a2c20; }
